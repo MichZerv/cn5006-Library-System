@@ -12,7 +12,7 @@
                 <p class="footer-title">Επικοινωνία</p>
                 <ul class="list-unstyled small mb-0">
                     <li><i class="bi bi-geo-alt me-2"></i>Λεωφ. Κύπρου 40, Αργυρούπολη 164 52</li>
-                    <li><i class="bi bi-telephone me-2"></i>210 000 0000</li>
+                    <li><i class="bi bi-telephone me-2"></i>210 960 0000</li>
                     <li><i class="bi bi-envelope me-2"></i>info@kodix.gr</li>
                 </ul>
             </div>
@@ -27,8 +27,7 @@
         </div>
         <hr>
         <div class="d-flex flex-column flex-md-row justify-content-between small gap-2">
-            <span>&copy; <?= date('Y') ?> Βιβλιοθήκη Κῶδιξ · Εργασία CN5006</span>
-            <!-- Συμπλήρωσε τους φωτογράφους όταν κατεβάσεις τις εικόνες -->
+            <span>&copy; <?= date('Y') ?> Βιβλιοθήκη Κῶδιξ</span>
             <span>Φωτογραφίες: Clem Onojeghuo / Unsplash, Δημοτική Βιβλιοθήκη Πατρών / kede.gr · Χάρτης: &copy; OpenStreetMap</span>
         </div>
     </div>

@@ -81,6 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $pageTitle  = 'Εγγραφή';
 $base       = '';
 $activePage = 'register';
+$extraScripts = ['js/validation.js'];
 include 'includes/header.php';
 ?>
 
@@ -102,7 +103,7 @@ include 'includes/header.php';
                     </div>
                 <?php endif; ?>
 
-                <form method="post" action="register.php">
+                <form method="post" action="register.php" id="registerForm" novalidate>
 
                     <div class="row">
                         <div class="col-sm-6 mb-3">

@@ -1,99 +1,107 @@
-<!DOCTYPE html>
-<html lang="el">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Δημοτική Βιβλιοθήκη</title>
+<?php
+$pageTitle    = 'Αρχική';
+$base         = '';
+$activePage   = 'home';
+$extraScripts = ['js/map.js'];
+include 'includes/header.php';
+?>
 
-    <!-- Bootstrap CSS (εξωτερική βιβλιοθήκη από CDN) -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-    <!-- Τα δικά μας στυλ (μικρές προσαρμογές πάνω στο Bootstrap) -->
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <p class="eyebrow">Δημοτική Βιβλιοθήκη · Αργυρούπολη</p>
+            <h1>Κάθε βιβλίο,<br>μια καινούργια σελίδα.</h1>
+            <p class="lead">Δανείσου, κράτησε και παρακολούθησε τα βιβλία σου online.
+                Η εγγραφή είναι δωρεάν για όλους τους κατοίκους.</p>
+            <div class="d-flex flex-wrap gap-3">
+                <a href="register.php" class="btn btn-accent btn-lg">Γίνε μέλος</a>
+                <a href="#catalog" class="btn btn-outline-light btn-lg">Δες τον κατάλογο</a>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <!-- ===== 1. Κεφαλίδα / μενού ===== -->
-    <nav class="navbar navbar-expand-md navbar-dark bg-success">
-        <div class="container">
-            <a class="navbar-brand" href="index.php">📚 Δημοτική Βιβλιοθήκη</a>
-
-            <!-- Κουμπί hamburger: εμφανίζεται μόνο σε μικρές οθόνες -->
-            <button class="navbar-toggler" type="button"
-                    data-bs-toggle="collapse" data-bs-target="#mainMenu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="mainMenu">
-                <div class="ms-auto d-flex gap-2 py-2 py-md-0">
-                    <a href="login.php" class="btn btn-outline-light">Σύνδεση</a>
-                    <a href="register.php" class="btn btn-warning">Εγγραφή</a>
+<!-- ===== ΓΙΑΤΙ ΝΑ ΓΙΝΕΙΣ ΜΕΛΟΣ ===== -->
+<section class="section" id="catalog">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">Τι προσφέρουμε</p>
+            <h2>Η βιβλιοθήκη, στην οθόνη σου</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature">
+                    <i class="bi bi-search"></i>
+                    <h3>Αναζήτηση</h3>
+                    <p>Ψάξε στον κατάλογο με τίτλο, συγγραφέα ή κατηγορία και δες αμέσως αν το βιβλίο είναι διαθέσιμο.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature">
+                    <i class="bi bi-bookmark-check"></i>
+                    <h3>Δανεισμός</h3>
+                    <p>Κάνε αίτηση δανεισμού από το σπίτι και πέρνα να το παραλάβεις από τη βιβλιοθήκη.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature">
+                    <i class="bi bi-clock-history"></i>
+                    <h3>Ιστορικό</h3>
+                    <p>Δες τι έχεις δανειστεί, πότε πρέπει να το επιστρέψεις και τι διάβασες στο παρελθόν.</p>
                 </div>
             </div>
         </div>
-    </nav>
+    </div>
+</section>
 
-    <main>
-        <!-- ===== 2. Καλωσόρισμα ===== -->
-        <section class="hero text-center text-white py-5">
-            <div class="container">
-                <h1 class="display-5 fw-bold">Καλωσορίσατε!</h1>
-                <p class="lead">ΤΟ ΚΕΙΜΕΝΟ ΣΟΥ (καλωσόρισμα)</p>
-                <a href="register.php" class="btn btn-warning btn-lg">Γίνε μέλος</a>
+<!-- ===== Η ΒΙΒΛΙΟΘΗΚΗ ===== -->
+<section class="section section-alt" id="about">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <img src="pictures/library.jpg" alt="Το εσωτερικό της βιβλιοθήκης Κῶδιξ" class="about-img">
             </div>
-        </section>
-
-        <!-- ===== 3. Ποιοι είμαστε ===== -->
-        <section class="container py-5">
-            <div class="row align-items-center g-4">
-                <div class="col-md-6">
-                    <h2>Ποιοι είμαστε</h2>
-                    <p>ΤΟ ΚΕΙΜΕΝΟ ΣΟΥ (για τη βιβλιοθήκη)</p>
-                </div>
-                <div class="col-md-6">
-                    <img src="pictures/library.jpg" class="img-fluid rounded shadow"
-                         alt="Το εσωτερικό της βιβλιοθήκης">
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== 4. Ωράριο και επικοινωνία ===== -->
-        <section class="bg-light py-5">
-            <div class="container">
-                <div class="row g-4">
-                    <div class="col-md-6">
-                        <div class="card h-100 shadow-sm">
-                            <div class="card-body">
-                                <h3 class="card-title">🕘 Ωράριο</h3>
-                                <p class="card-text">ΤΟ ΩΡΑΡΙΟ ΣΟΥ</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="card h-100 shadow-sm">
-                            <div class="card-body">
-                                <h3 class="card-title">📞 Επικοινωνία</h3>
-                                <p class="card-text">Διεύθυνση, τηλέφωνο, email</p>
-                            </div>
-                        </div>
-                    </div>
+            <div class="col-lg-6">
+                <p class="eyebrow">Η βιβλιοθήκη</p>
+                <h2>Γιατί «Κῶδιξ»;</h2>
+                <p>Ο κώδικας (codex) ήταν η πρώτη μορφή βιβλίου με σελίδες, αυτή που αντικατέστησε
+                    τους κυλίνδρους και κρατάμε στα χέρια μας μέχρι σήμερα.</p>
+                <p>Θέλαμε μια βιβλιοθήκη που σέβεται αυτή την ιστορία, αλλά λειτουργεί όπως ζούμε σήμερα:
+                    με αναγνωστήριο, παιδική γωνιά και έναν κατάλογο που ανοίγει από το κινητό.</p>
+                <div class="row text-center stats mt-4">
+                    <div class="col-4"><span class="stat-num">12.000+</span><span class="stat-label">βιβλία</span></div>
+                    <div class="col-4"><span class="stat-num">60</span><span class="stat-label">θέσεις ανάγνωσης</span></div>
+                    <div class="col-4"><span class="stat-num">6</span><span class="stat-label">μέρες τη βδομάδα</span></div>
                 </div>
             </div>
-        </section>
+        </div>
+    </div>
+</section>
 
-        <!-- ===== 5. Χάρτης ===== -->
-        <section class="container py-5">
-            <h2 class="mb-3">Πού θα μας βρείτε</h2>
-            <!-- Εδώ θα φορτώσει ο χάρτης Leaflet (επόμενο βήμα) -->
-            <div id="map"></div>
-        </section>
-    </main>
+<!-- ===== ΕΠΙΣΚΕΨΗ / ΧΑΡΤΗΣ ===== -->
+<section class="section" id="visit">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">Επισκέψου μας</p>
+            <h2>Θα μας βρεις στην Αργυρούπολη</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div id="map" class="map" role="region" aria-label="Χάρτης με τη θέση της βιβλιοθήκης"></div>
+            </div>
+            <div class="col-lg-4">
+                <div class="visit-card">
+                    <h3><i class="bi bi-geo-alt"></i> Διεύθυνση</h3>
+                    <p>Λεωφ. Κύπρου 40<br>Αργυρούπολη 164 52</p>
+                    <h3><i class="bi bi-train-front"></i> Πώς θα έρθεις</h3>
+                    <p>Μετρό: σταθμός Αργυρούπολη (Γραμμή 2), περίπου 10 λεπτά με τα πόδια.</p>
+                    <h3><i class="bi bi-clock"></i> Ωράριο</h3>
+                    <p class="mb-0">Δευ – Παρ: 09:00 – 20:00<br>Σάβ: 10:00 – 15:00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <!-- ===== 6. Υποσέλιδο ===== -->
-    <footer class="bg-dark text-white text-center py-3">
-        <p class="mb-0">&copy; 2026 Δημοτική Βιβλιοθήκη</p>
-    </footer>
-
-    <!-- Bootstrap JS (για να δουλεύει το hamburger μενού) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php include 'includes/footer.php'; ?>

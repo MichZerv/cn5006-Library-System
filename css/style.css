@@ -1,13 +1,193 @@
-/* Μικρές προσαρμογές πάνω στο Bootstrap */
+/* ===== Βιβλιοθήκη Κῶδιξ: κύριο στυλ ===== */
 
-/* Φόντο της ενότητας καλωσορίσματος */
-.hero {
-    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-                url("../pictures/hero.jpg") center / cover;
+:root {
+    --ink: #394451;          /* σκούρο μπλε-γκρι: κείμενα, navbar, footer */
+    --ink-soft: #5b6673;
+    --paper: #f8f4ec;        /* κρεμ φόντο */
+    --paper-alt: #efe8da;    /* εναλλακτικό φόντο ενοτήτων */
+    --accent: #8c2f39;       /* μπορντό: κουμπιά */
+    --accent-dark: #6f232c;
+    --gold: #b08d57;         /* λεπτομέρειες */
+    --line: #d9cfbd;
+
+    --font-serif: 'Noto Serif', Georgia, serif;
+    --font-sans: 'Noto Sans', system-ui, sans-serif;
 }
 
-/* Ύψος του χάρτη (χωρίς ύψος ο χάρτης δεν φαίνεται) */
-#map {
-    height: 350px;
-    border-radius: 8px;
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+}
+
+h1, h2, h3, .navbar-brand, .footer-brand, .stat-num {
+    font-family: var(--font-serif);
+    color: var(--ink);
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+
+/* ----- Κουμπιά ----- */
+.btn-accent {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    padding-inline: 1.4rem;
+}
+.btn-accent:hover, .btn-accent:focus {
+    background: var(--accent-dark);
+    color: #fff;
+}
+.btn-outline-light { border-radius: 2px; }
+
+/* ----- Navbar ----- */
+.site-nav {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding-block: .9rem;
+}
+.site-nav .navbar-brand {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: .02em;
+}
+.site-nav .navbar-brand i { color: var(--accent); }
+.site-nav .nav-link {
+    color: var(--ink-soft);
+    font-weight: 500;
+}
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active { color: var(--accent); }
+
+/* ----- Hero ----- */
+.hero {
+    min-height: 78vh;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    background:
+        linear-gradient(90deg, rgba(37, 45, 54, .88) 0%, rgba(37, 45, 54, .55) 60%, rgba(37, 45, 54, .25) 100%),
+        url('../pictures/hero.jpg') center / cover no-repeat,
+        var(--ink);
+}
+.hero-content { max-width: 620px; }
+.hero h1 {
+    color: #fff;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+}
+.hero .lead {
+    color: rgba(255, 255, 255, .85);
+    margin-bottom: 2rem;
+}
+.hero .eyebrow { color: var(--gold); }
+
+/* ----- Ενότητες ----- */
+.section { padding-block: 5.5rem; }
+.section-alt {
+    background: var(--paper-alt);
+    border-block: 1px solid var(--line);
+}
+.section-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 3.5rem;
+}
+.section h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+.eyebrow {
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .6rem;
+}
+
+/* ----- Features ----- */
+.feature {
+    height: 100%;
+    padding: 2rem 1.5rem;
+    border-top: 2px solid var(--ink);
+}
+.feature i {
+    font-size: 2rem;
+    color: var(--accent);
+}
+.feature h3 {
+    font-size: 1.3rem;
+    margin: 1rem 0 .6rem;
+}
+.feature p { color: var(--ink-soft); margin: 0; }
+
+/* ----- Η βιβλιοθήκη ----- */
+.about-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--line);   /* φαίνεται μέχρι να μπει η εικόνα */
+    box-shadow: 14px 14px 0 var(--gold);
+}
+.stats { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.stat-num {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+.stat-label { font-size: .85rem; color: var(--ink-soft); }
+
+/* ----- Χάρτης ----- */
+.map {
+    height: 420px;
+    border: 1px solid var(--line);
+    z-index: 0;   /* να μην πέφτει πάνω από το sticky navbar */
+}
+.visit-card {
+    height: 100%;
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 2rem;
+}
+.visit-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: .4rem;
+}
+.visit-card h3 i { color: var(--accent); }
+.visit-card p { color: var(--ink-soft); margin-bottom: 1.4rem; }
+
+/* ----- Footer ----- */
+.site-footer {
+    background: var(--ink);
+    color: rgba(255, 255, 255, .75);
+    padding-block: 3.5rem 2rem;
+}
+.site-footer .footer-brand {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+.site-footer .footer-title {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: .8rem;
+}
+.site-footer li { margin-bottom: .35rem; }
+.site-footer hr { border-color: rgba(255, 255, 255, .2); margin-block: 2rem 1.2rem; }
+
+/* ----- Κινητά ----- */
+@media (max-width: 767.98px) {
+    .section { padding-block: 3.5rem; }
+    .hero { min-height: 70vh; text-align: left; }
+    .about-img { box-shadow: 8px 8px 0 var(--gold); }
 }

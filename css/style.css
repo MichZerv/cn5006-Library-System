@@ -1,0 +1,13 @@
+/* Μικρές προσαρμογές πάνω στο Bootstrap */
+
+/* Φόντο της ενότητας καλωσορίσματος */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url("../pictures/hero.jpg") center / cover;
+}
+
+/* Ύψος του χάρτη (χωρίς ύψος ο χάρτης δεν φαίνεται) */
+#map {
+    height: 350px;
+    border-radius: 8px;
+}

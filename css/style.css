@@ -196,3 +196,26 @@ a:hover { color: var(--accent-dark); }
     .hero { min-height: 70vh; text-align: left; }
     
 }
+
+/* ----- Dashboard ----- */
+.dash-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .8rem;
+    height: 100%;
+    padding: 2rem 1.5rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+}
+.dash-card i { font-size: 2rem; color: var(--accent); }
+.dash-card span { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; }
+.dash-card:hover {
+    color: var(--ink);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(57, 68, 81, .12);
+}

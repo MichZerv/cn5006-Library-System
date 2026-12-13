@@ -1,0 +1,84 @@
+<?php
+/**
+ * Έλεγχος σύνδεσης και ρόλων χρηστών (RBAC: Role-Based Access Control).
+ *
+ * Το αρχείο ξεκινάει το session και περιέχει τις συναρτήσεις που
+ * προστατεύουν τις σελίδες. Το κάνει include κάθε σελίδα (μέσω του header.php).
+ */
+
+// Ξεκινάμε το session μόνο αν δεν έχει ήδη ξεκινήσει
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Οι ρόλοι, όπως είναι στον πίνακα roles της βάσης
+define('ROLE_MEMBER', 1);
+define('ROLE_LIBRARIAN', 2);
+
+/**
+ * Ελέγχει αν ο χρήστης είναι συνδεδεμένος.
+ *
+ * @return bool true αν υπάρχει ενεργό session χρήστη
+ */
+function isLoggedIn()
+{
+    return isset($_SESSION['user_id']);
+}
+
+/**
+ * Επιτρέπει την πρόσβαση μόνο σε συνδεδεμένους χρήστες.
+ * Αν δεν υπάρχει session, μεταφέρει τον χρήστη στη σελίδα σύνδεσης.
+ *
+ * @param string $base Διαδρομή προς τη ρίζα του site ('' ή '../')
+ * @return void
+ */
+function requireLogin($base = '')
+{
+    if (!isLoggedIn()) {
+        header('Location: ' . $base . 'login.php');
+        exit;
+    }
+}
+
+/**
+ * Επιτρέπει την πρόσβαση μόνο σε χρήστες συγκεκριμένου ρόλου.
+ * Αν ο χρήστης έχει άλλο ρόλο, εμφανίζει μήνυμα "Forbidden Action".
+ *
+ * @param int    $roleId Ο ρόλος που επιτρέπεται (ROLE_MEMBER ή ROLE_LIBRARIAN)
+ * @param string $base   Διαδρομή προς τη ρίζα του site ('' ή '../')
+ * @return void
+ */
+function requireRole($roleId, $base = '')
+{
+    requireLogin($base);
+
+    if ($_SESSION['role_id'] !== $roleId) {
+        http_response_code(403);
+
+        $pageTitle  = 'Forbidden Action';
+        $activePage = '';
+        include __DIR__ . '/header.php';
+        ?>
+        <section class="section">
+            <div class="container text-center">
+                <i class="bi bi-shield-lock display-1 text-danger"></i>
+                <h1 class="mt-3">Forbidden Action</h1>
+                <p>Δεν έχεις δικαίωμα πρόσβασης σε αυτή τη σελίδα με τον ρόλο σου.</p>
+                <a href="<?= $base ?>dashboard.php" class="btn btn-accent">Επιστροφή στο Dashboard</a>
+            </div>
+        </section>
+        <?php
+        include __DIR__ . '/footer.php';
+        exit;
+    }
+}
+
+/**
+ * Επιστρέφει το όνομα του ρόλου του συνδεδεμένου χρήστη.
+ *
+ * @return string «Μέλος» ή «Βιβλιοθηκονόμος»
+ */
+function roleName()
+{
+    return $_SESSION['role_id'] === ROLE_LIBRARIAN ? 'Βιβλιοθηκονόμος' : 'Μέλος';
+}

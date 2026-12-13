@@ -1,5 +1,12 @@
 <?php
-include 'includes/db.php';
+require_once 'includes/db.php';
+require_once 'includes/auth.php';
+
+// Αν είναι ήδη συνδεδεμένος, δεν χρειάζεται εγγραφή
+if (isLoggedIn()) {
+    header('Location: dashboard.php');
+    exit;
+}
 
 $errors = [];
 $first_name = $last_name = $username = $email = $phone = $role_id = '';

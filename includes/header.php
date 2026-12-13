@@ -3,11 +3,20 @@
 // Πριν το include ορίζεις:
 //   $pageTitle  -> τίτλος σελίδας
 //   $base       -> '' για σελίδες στη ρίζα, '../' για member/ και librarian/
-//   $activePage -> 'home', 'catalog', 'about', 'contact', 'login', 'register'
+//   $activePage -> 'home', 'catalog', 'about', 'contact', 'login', 'register', 'dashboard'
+require_once __DIR__ . '/auth.php';   // session + έλεγχος σύνδεσης
+
 $pageTitle  = $pageTitle  ?? 'Κῶδιξ';
 $base       = $base       ?? '';
 $activePage = $activePage ?? '';
 
+/**
+ * Επιστρέφει την κλάση "active" για το link της σελίδας που βλέπουμε.
+ *
+ * @param string $page       Το όνομα του link
+ * @param string $activePage Η σελίδα που είναι ανοιχτή
+ * @return string
+ */
 function navActive($page, $activePage) {
     return $page === $activePage ? ' active" aria-current="page' : '';
 }
@@ -51,8 +60,15 @@ function navActive($page, $activePage) {
                 <li class="nav-item"><a class="nav-link<?= navActive('catalog', $activePage) ?>" href="<?= $base ?>index.php#catalog">Κατάλογος</a></li>
                 <li class="nav-item"><a class="nav-link<?= navActive('about', $activePage) ?>" href="<?= $base ?>index.php#about">Η βιβλιοθήκη</a></li>
                 <li class="nav-item"><a class="nav-link<?= navActive('contact', $activePage) ?>" href="<?= $base ?>index.php#visit">Επικοινωνία</a></li>
-                <li class="nav-item ms-lg-3"><a class="nav-link<?= navActive('login', $activePage) ?>" href="<?= $base ?>login.php">Σύνδεση</a></li>
-                <li class="nav-item"><a class="btn btn-accent ms-lg-2 mt-2 mt-lg-0" href="<?= $base ?>register.php">Γίνε μέλος</a></li>
+                <?php if (isLoggedIn()): ?>
+                    <!-- Συνδεδεμένος χρήστης -->
+                    <li class="nav-item ms-lg-3"><a class="nav-link<?= navActive('dashboard', $activePage) ?>" href="<?= $base ?>dashboard.php"><i class="bi bi-person-circle me-1"></i><?= htmlspecialchars($_SESSION['username']) ?></a></li>
+                    <li class="nav-item"><a class="btn btn-accent ms-lg-2 mt-2 mt-lg-0" href="<?= $base ?>logout.php">Αποσύνδεση</a></li>
+                <?php else: ?>
+                    <!-- Επισκέπτης -->
+                    <li class="nav-item ms-lg-3"><a class="nav-link<?= navActive('login', $activePage) ?>" href="<?= $base ?>login.php">Σύνδεση</a></li>
+                    <li class="nav-item"><a class="btn btn-accent ms-lg-2 mt-2 mt-lg-0" href="<?= $base ?>register.php">Γίνε μέλος</a></li>
+                <?php endif; ?>
             </ul>
         </div>
     </div>

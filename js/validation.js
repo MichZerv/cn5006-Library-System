@@ -97,23 +97,58 @@ function validateRegisterForm(form) {
     return valid;
 }
 
+/**
+ * Ελέγχει τα πεδία της φόρμας σύνδεσης.
+ *
+ * @param {HTMLFormElement} form Η φόρμα σύνδεσης
+ * @returns {boolean} true αν τα πεδία είναι σωστά
+ */
+function validateLoginForm(form) {
+    const f = form.elements;
+    let valid = true;
+
+    form.querySelectorAll('.form-control').forEach(clearError);
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) {
+        showError(f.email, 'Γράψε ένα έγκυρο email.');
+        valid = false;
+    }
+    if (isEmpty(f.password.value)) {
+        showError(f.password, 'Γράψε τον κωδικό σου.');
+        valid = false;
+    }
+
+    return valid;
+}
+
+/**
+ * Συνδέει μια φόρμα με τη συνάρτηση ελέγχου της.
+ * Η ίδια συνάρτηση χρησιμοποιείται για όλες τις φόρμες (επαναχρησιμοποίηση κώδικα).
+ *
+ * @param {string}   formId        Το id της φόρμας
+ * @param {Function} validateFunc  Η συνάρτηση που ελέγχει τη φόρμα
+ */
+function attachValidation(formId, validateFunc) {
+    const form = document.getElementById(formId);
+    if (!form) return;   // η φόρμα δεν υπάρχει σε αυτή τη σελίδα
+
+    // Στο πάτημα του κουμπιού: αν υπάρχει λάθος, η φόρμα δεν στέλνεται
+    form.addEventListener('submit', function (e) {
+        if (!validateFunc(form)) {
+            e.preventDefault();
+        }
+    });
+
+    // Μόλις ο χρήστης αρχίσει να διορθώνει ένα πεδίο, φεύγει το κόκκινο
+    form.querySelectorAll('.form-control, .form-select').forEach(function (input) {
+        input.addEventListener('input', function () {
+            clearError(input);
+        });
+    });
+}
+
 // Σύνδεση των ελέγχων με τις φόρμες όταν φορτώσει η σελίδα
 document.addEventListener('DOMContentLoaded', function () {
-    const registerForm = document.getElementById('registerForm');
-
-    if (registerForm) {
-        // Στο πάτημα του κουμπιού: αν υπάρχει λάθος, η φόρμα δεν στέλνεται
-        registerForm.addEventListener('submit', function (e) {
-            if (!validateRegisterForm(registerForm)) {
-                e.preventDefault();
-            }
-        });
-
-        // Μόλις ο χρήστης αρχίσει να διορθώνει ένα πεδίο, φεύγει το κόκκινο
-        registerForm.querySelectorAll('.form-control, .form-select').forEach(function (input) {
-            input.addEventListener('input', function () {
-                clearError(input);
-            });
-        });
-    }
+    attachValidation('registerForm', validateRegisterForm);
+    attachValidation('loginForm', validateLoginForm);
 });

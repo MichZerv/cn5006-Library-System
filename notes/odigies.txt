@@ -1,0 +1,14 @@
+ΒΙΒΛΙΟΘΗΚΗ ΚΩΔΙΞ – Οδηγίες εγκατάστασης
+
+1. Αντιγραφή του φακέλου prototype στο htdocs του XAMPP.
+2. Στο phpMyAdmin: δημιουργία βάσης με όνομα library_db (utf8mb4_general_ci)
+   και Import του αρχείου database/library_db.sql.
+3. Άνοιγμα: http://localhost/prototype/
+
+Λογαριασμοί δοκιμής
+  Μέλος:            member@kodix.test     / MEMB2026
+  Βιβλιοθηκονόμος:  librarian@kodix.test  / LIBR2026
+
+Κωδικοί εγγραφής νέων χρηστών
+  Μέλη:             MEMB2026
+  Βιβλιοθηκονόμοι:  LIBR2026

@@ -14,6 +14,11 @@
     --font-sans: 'Noto Sans', system-ui, sans-serif;
 }
 
+html {
+    scroll-padding-top: 80px;   /* ύψος navbar, για να μην κρύβει τις ενότητες */
+    scroll-behavior: smooth;    /* ομαλή κύλιση στα links του μενού */
+}
+
 body {
     background: var(--paper);
     color: var(--ink);
@@ -135,7 +140,7 @@ a:hover { color: var(--accent-dark); }
     aspect-ratio: 4 / 3;
     object-fit: cover;
     background: var(--line);   /* φαίνεται μέχρι να μπει η εικόνα */
-    box-shadow: 14px 14px 0 var(--gold);
+    
 }
 .stats { border-top: 1px solid var(--line); padding-top: 1.5rem; }
 .stat-num {
@@ -189,5 +194,5 @@ a:hover { color: var(--accent-dark); }
 @media (max-width: 767.98px) {
     .section { padding-block: 3.5rem; }
     .hero { min-height: 70vh; text-align: left; }
-    .about-img { box-shadow: 8px 8px 0 var(--gold); }
+    
 }

@@ -29,12 +29,13 @@
         <div class="d-flex flex-column flex-md-row justify-content-between small gap-2">
             <span>&copy; <?= date('Y') ?> Βιβλιοθήκη Κῶδιξ · Εργασία CN5006</span>
             <!-- Συμπλήρωσε τους φωτογράφους όταν κατεβάσεις τις εικόνες -->
-            <span>Φωτογραφίες: ΟΝΟΜΑ / Unsplash, ΟΝΟΜΑ / Pexels · Χάρτης: &copy; OpenStreetMap</span>
+            <span>Φωτογραφίες: Clem Onojeghuo / Unsplash, Δημοτική Βιβλιοθήκη Πατρών / kede.gr · Χάρτης: &copy; OpenStreetMap</span>
         </div>
     </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<?= $base ?>js/main.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <?php if (!empty($extraScripts)) foreach ($extraScripts as $s): ?>
 <script src="<?= $base . $s ?>"></script>

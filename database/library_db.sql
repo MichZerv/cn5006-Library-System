@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 13, 2026 at 12:22 AM
+-- Generation Time: Dec 13, 2026 at 09:33 PM
 -- Server version: 10.11.16-MariaDB
 -- PHP Version: 8.3.36
 
@@ -131,6 +131,14 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`user_id`, `username`, `email`, `password_hash`, `first_name`, `last_name`, `phone`, `role_id`, `created_at`) VALUES
+(5, 'Monica', 'member@kodix.test', '$2y$10$cNPeEaiOiZS.8sIDlaTGQu5PeT/h3Ctj7qVEc97nITBzbXG9/u0O2', 'Monica', 'Belluci', '6977777777', 1, '2026-12-13 20:31:28'),
+(6, 'Mike', 'librarian@kodix.test', '$2y$10$2b.PUWc8kgSp5SKWIYPLmOjLqH.yFznSGf3EPiIH0ES7cZySIaixe', 'Mike', 'Tyson', '6977777666', 2, '2026-12-13 20:32:52');
+
+--
 -- Indexes for dumped tables
 --
 
@@ -213,13 +221,13 @@ ALTER TABLE `reservations`
 -- AUTO_INCREMENT for table `roles`
 --
 ALTER TABLE `roles`
-  MODIFY `role_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `role_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- Constraints for dumped tables

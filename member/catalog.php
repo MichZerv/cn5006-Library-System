@@ -5,7 +5,9 @@ require_once '../includes/auth.php';
 requireRole(ROLE_MEMBER, $base);   // μόνο για μέλη
 
 $pageTitle  = 'Κατάλογος βιβλίων';
-$activePage = 'dashboard';
+$activePage  = 'dashboard';
+$isDashboard = true;        // κάτω μπάρα στο κινητό
+$dashPage    = 'catalog';
 include '../includes/header.php';
 ?>
 

@@ -74,6 +74,32 @@ function requireRole($roleId, $base = '')
 }
 
 /**
+ * Επιστρέφει το μενού του dashboard για τον ρόλο του συνδεδεμένου χρήστη.
+ * Το ίδιο μενού χρησιμοποιούν οι κάρτες του dashboard και η κάτω μπάρα
+ * του κινητού, ώστε να ορίζεται σε ένα μόνο σημείο.
+ *
+ * @return array Λίστα από στοιχεία με κλειδιά:
+ *               key (αναγνωριστικό), title (πλήρης τίτλος), short (σύντομος
+ *               τίτλος για την κάτω μπάρα), icon (Bootstrap Icon), url
+ */
+function dashboardMenu()
+{
+    if ($_SESSION['role_id'] === ROLE_LIBRARIAN) {
+        return [
+            ['key' => 'books',        'title' => 'Διαχείριση βιβλίων', 'short' => 'Βιβλία',     'icon' => 'bi-journal-bookmark', 'url' => 'librarian/books.php'],
+            ['key' => 'reservations', 'title' => 'Κρατήσεις',          'short' => 'Κρατήσεις',  'icon' => 'bi-calendar-check',   'url' => 'librarian/reservations.php'],
+            ['key' => 'loans',        'title' => 'Δανεισμοί',          'short' => 'Δανεισμοί',  'icon' => 'bi-arrow-left-right', 'url' => 'librarian/loans.php'],
+        ];
+    }
+
+    return [
+        ['key' => 'catalog',      'title' => 'Κατάλογος βιβλίων', 'short' => 'Κατάλογος',  'icon' => 'bi-search',         'url' => 'member/catalog.php'],
+        ['key' => 'reservations', 'title' => 'Οι κρατήσεις μου',  'short' => 'Κρατήσεις',  'icon' => 'bi-bookmark-check', 'url' => 'member/reservations.php'],
+        ['key' => 'loans',        'title' => 'Οι δανεισμοί μου',  'short' => 'Δανεισμοί',  'icon' => 'bi-clock-history',  'url' => 'member/loans.php'],
+    ];
+}
+
+/**
  * Επιστρέφει το όνομα του ρόλου του συνδεδεμένου χρήστη.
  *
  * @return string «Μέλος» ή «Βιβλιοθηκονόμος»

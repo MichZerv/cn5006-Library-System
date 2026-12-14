@@ -5,7 +5,9 @@ require_once '../includes/auth.php';
 requireRole(ROLE_MEMBER, $base);   // μόνο για μέλη
 
 $pageTitle  = 'Οι κρατήσεις μου';
-$activePage = 'dashboard';
+$activePage  = 'dashboard';
+$isDashboard = true;        // κάτω μπάρα στο κινητό
+$dashPage    = 'reservations';
 include '../includes/header.php';
 ?>
 

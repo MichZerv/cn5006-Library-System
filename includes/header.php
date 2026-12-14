@@ -10,6 +10,9 @@ $pageTitle  = $pageTitle  ?? 'Κῶδιξ';
 $base       = $base       ?? '';
 $activePage = $activePage ?? '';
 
+// Είμαστε σε σελίδα του dashboard με συνδεδεμένο χρήστη; (κάτω μπάρα, χωρίς hamburger στο κινητό)
+$inDashboard = !empty($isDashboard) && isLoggedIn();
+
 /**
  * Επιστρέφει την κλάση "active" για το link της σελίδας που βλέπουμε.
  *
@@ -25,7 +28,7 @@ function navActive($page, $activePage) {
 <html lang="el">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title><?= htmlspecialchars($pageTitle) ?> | Βιβλιοθήκη Κῶδιξ</title>
 
     <!-- Bootstrap 5 + Bootstrap Icons -->
@@ -43,14 +46,27 @@ function navActive($page, $activePage) {
     <!-- Δικό μας στυλ (τελευταίο, για να υπερισχύει) -->
     <link rel="stylesheet" href="<?= $base ?>css/style.css">
 </head>
-<body>
+<body class="<?= $inDashboard ? 'has-bottom-nav' : '' ?>">
 
 <nav class="navbar navbar-expand-lg site-nav sticky-top">
     <div class="container">
-        <a class="navbar-brand" href="<?= $base ?>index.php">
+        <!-- Μέσα στο dashboard το logo κρατάει τον χρήστη στο dashboard, αλλιώς πάει στη δημόσια αρχική -->
+        <a class="navbar-brand" href="<?= $base . ($inDashboard ? 'dashboard.php' : 'index.php') ?>">
             <i class="bi bi-book-half me-2"></i>Κῶδιξ
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        <?php if (isLoggedIn()): ?>
+            <!-- Κινητό, συνδεδεμένος χρήστης: το όνομα φαίνεται πάντα (link στο dashboard) -->
+            <div class="dash-top-actions d-lg-none">
+                <a class="dash-user" href="<?= $base ?>dashboard.php"><i class="bi bi-person-circle me-1"></i><?= htmlspecialchars($_SESSION['username']) ?></a>
+                <?php if ($inDashboard): ?>
+                    <!-- Στο dashboard δεν υπάρχει hamburger, οπότε η αποσύνδεση είναι εδώ -->
+                    <a class="btn btn-accent btn-sm" href="<?= $base ?>logout.php" aria-label="Αποσύνδεση">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </a>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
+        <button class="navbar-toggler<?= $inDashboard ? ' d-none' : '' ?>" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                 aria-controls="mainNav" aria-expanded="false" aria-label="Μενού">
             <span class="navbar-toggler-icon"></span>
         </button>

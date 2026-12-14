@@ -5,7 +5,9 @@ require_once '../includes/auth.php';
 requireRole(ROLE_LIBRARIAN, $base);   // μόνο για βιβλιοθηκονόμους
 
 $pageTitle  = 'Κρατήσεις';
-$activePage = 'dashboard';
+$activePage  = 'dashboard';
+$isDashboard = true;        // κάτω μπάρα στο κινητό
+$dashPage    = 'reservations';
 include '../includes/header.php';
 ?>
 

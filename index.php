@@ -1,4 +1,13 @@
 <?php
+require_once 'includes/auth.php';
+
+// Ο συνδεδεμένος χρήστης δεν βλέπει τη δημόσια σελίδα: πάει κατευθείαν στο dashboard
+// (όπως οι σελίδες σύνδεσης και εγγραφής). Τη δημόσια σελίδα τη βλέπει μετά την αποσύνδεση.
+if (isLoggedIn()) {
+    header('Location: dashboard.php');
+    exit;
+}
+
 $pageTitle    = 'Αρχική';
 $base         = '';
 $activePage   = 'home';

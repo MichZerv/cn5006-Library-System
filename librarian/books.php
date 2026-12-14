@@ -5,7 +5,9 @@ require_once '../includes/auth.php';
 requireRole(ROLE_LIBRARIAN, $base);   // μόνο για βιβλιοθηκονόμους
 
 $pageTitle  = 'Διαχείριση βιβλίων';
-$activePage = 'dashboard';
+$activePage  = 'dashboard';
+$isDashboard = true;        // κάτω μπάρα στο κινητό
+$dashPage    = 'books';
 include '../includes/header.php';
 ?>
 

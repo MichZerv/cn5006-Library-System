@@ -53,6 +53,103 @@ class Reservation extends Model
     }
 
     /**
+     * Κράτηση από τον κατάλογο του μέλους: το μέλος διαλέγει ΤΙΤΛΟ (ISBN)
+     * και η εφαρμογή κρατάει όποιο αντίτυπο είναι ελεύθερο.
+     *
+     * Μέσα σε transaction κλειδώνονται όλα τα αντίτυπα του τίτλου (FOR UPDATE),
+     * ώστε δύο μέλη να μην πάρουν ταυτόχρονα το ίδιο τελευταίο αντίτυπο.
+     * Ένα μέλος δεν μπορεί να έχει δεύτερη ενεργή κράτηση ή δανεισμό του ίδιου τίτλου.
+     *
+     * @param int    $userId Το μέλος
+     * @param string $isbn   Ο τίτλος (το ISBN του)
+     * @return array Κλειδιά: ok (bool), message (string)
+     */
+    public function createByIsbn($userId, $isbn)
+    {
+        mysqli_begin_transaction($this->conn);
+        try {
+            $copies = $this->select(
+                "SELECT book_id, title FROM books WHERE isbn = ? ORDER BY book_id FOR UPDATE",
+                's', $isbn
+            );
+            if (empty($copies)) {
+                mysqli_rollback($this->conn);
+                return ['ok' => false, 'message' => 'Το βιβλίο δεν βρέθηκε.'];
+            }
+            $title = $copies[0]['title'];
+
+            if ($this->userHasTitle($userId, $isbn)) {
+                mysqli_rollback($this->conn);
+                return ['ok' => false, 'message' => 'Έχεις ήδη κράτηση ή δανεισμό για το «' . $title . '».'];
+            }
+
+            // Πρώτο ελεύθερο αντίτυπο του τίτλου (ίδιος κανόνας διαθεσιμότητας με την κλάση Book)
+            $free = $this->selectOne(
+                "SELECT b.book_id FROM books b
+                  WHERE b.isbn = ? AND " . Book::AVAILABLE_SQL . "
+                  ORDER BY b.book_id LIMIT 1",
+                's', $isbn
+            );
+            if ($free === null) {
+                mysqli_rollback($this->conn);
+                return ['ok' => false, 'message' => 'Δεν υπάρχει πλέον διαθέσιμο αντίτυπο του «' . $title . '».'];
+            }
+
+            $this->execute(
+                "INSERT INTO reservations (user_id, book_id, status) VALUES (?, ?, 'active')",
+                'ii', $userId, $free['book_id']
+            );
+            mysqli_commit($this->conn);
+
+            return ['ok' => true, 'message' => 'Κράτησες το «' . $title . '». Θα το παραλάβεις από τη βιβλιοθήκη.'];
+        } catch (mysqli_sql_exception $e) {
+            mysqli_rollback($this->conn);
+            return ['ok' => false, 'message' => 'Κάτι πήγε στραβά. Δοκίμασε ξανά.'];
+        }
+    }
+
+    /**
+     * Ελέγχει αν το μέλος έχει ήδη ενεργή κράτηση ή ενεργό δανεισμό ενός τίτλου.
+     *
+     * @param int    $userId
+     * @param string $isbn
+     * @return bool
+     */
+    public function userHasTitle($userId, $isbn)
+    {
+        $row = $this->selectOne(
+            "SELECT (SELECT COUNT(*) FROM reservations r JOIN books b ON b.book_id = r.book_id
+                      WHERE r.user_id = ? AND b.isbn = ? AND r.status = 'active')
+                  + (SELECT COUNT(*) FROM loans l JOIN books b ON b.book_id = l.book_id
+                      WHERE l.user_id = ? AND b.isbn = ? AND l.return_date IS NULL) AS total",
+            'isis', $userId, $isbn, $userId, $isbn
+        );
+
+        return (int) $row['total'] > 0;
+    }
+
+    /**
+     * Τα ISBN των τίτλων που το μέλος έχει ήδη κρατήσει ή δανειστεί
+     * (για να δείχνει ο κατάλογος «Το έχεις ήδη»).
+     *
+     * @param int $userId
+     * @return array Λίστα από ISBN
+     */
+    public function userTitles($userId)
+    {
+        $rows = $this->select(
+            "SELECT b.isbn FROM reservations r JOIN books b ON b.book_id = r.book_id
+              WHERE r.user_id = ? AND r.status = 'active'
+             UNION
+             SELECT b.isbn FROM loans l JOIN books b ON b.book_id = l.book_id
+              WHERE l.user_id = ? AND l.return_date IS NULL",
+            'ii', $userId, $userId
+        );
+
+        return array_column($rows, 'isbn');
+    }
+
+    /**
      * Ακυρώνει μια ενεργή κράτηση. Ένα μέλος ακυρώνει μόνο τις ΔΙΚΕΣ του.
      *
      * @param int $reservationId
@@ -97,7 +194,8 @@ class Reservation extends Model
     {
         return $this->select(
             "SELECT r.*, b.title, b.author, b.isbn,
-                    u.username, u.first_name, u.last_name, u.phone
+                    u.username, u.first_name, u.last_name, u.phone,
+                    DATEDIFF(CURDATE(), DATE(r.reservation_date)) AS wait_days
                FROM reservations r
                JOIN books b ON b.book_id = r.book_id
                JOIN users u ON u.user_id = r.user_id

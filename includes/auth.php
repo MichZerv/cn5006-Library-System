@@ -108,3 +108,70 @@ function roleName()
 {
     return $_SESSION['role_id'] === ROLE_LIBRARIAN ? 'Βιβλιοθηκονόμος' : 'Μέλος';
 }
+
+/* ===== Μέρος Β': ασφάλεια φορμών (CSRF) και μηνύματα ===== */
+
+/**
+ * Επιστρέφει το «κλειδί» CSRF του session (το φτιάχνει την πρώτη φορά).
+ * Κάθε φόρμα που αλλάζει δεδομένα το στέλνει κρυφά, και ο server ελέγχει
+ * ότι ταιριάζει. Έτσι μια ξένη σελίδα δεν μπορεί να στείλει φόρμα
+ * «για λογαριασμό» του χρήστη (Cross-Site Request Forgery).
+ *
+ * @return string
+ */
+function csrfToken()
+{
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+/**
+ * Τυπώνει το κρυφό πεδίο CSRF μέσα σε μια φόρμα.
+ *
+ * @return string
+ */
+function csrfField()
+{
+    return '<input type="hidden" name="csrf_token" value="' . csrfToken() . '">';
+}
+
+/**
+ * Ελέγχει το κλειδί CSRF μιας φόρμας POST. Αν δεν ταιριάζει, σταματάει τη σελίδα.
+ *
+ * @return void
+ */
+function verifyCsrf()
+{
+    $sent = $_POST['csrf_token'] ?? '';
+    if (!hash_equals(csrfToken(), $sent)) {
+        http_response_code(400);
+        die('Η φόρμα έληξε ή δεν είναι έγκυρη. Γύρνα πίσω και δοκίμασε ξανά.');
+    }
+}
+
+/**
+ * Κρατάει ένα μήνυμα για να εμφανιστεί στην ΕΠΟΜΕΝΗ σελίδα
+ * (μετά από ανακατεύθυνση, π.χ. «Το βιβλίο προστέθηκε»).
+ *
+ * @param string $type    'success' ή 'danger'
+ * @param string $message Το μήνυμα
+ * @return void
+ */
+function setFlash($type, $message)
+{
+    $_SESSION['flash'] = ['type' => $type, 'message' => $message];
+}
+
+/**
+ * Επιστρέφει το μήνυμα (αν υπάρχει) και το σβήνει, για να φανεί μία φορά.
+ *
+ * @return array|null Κλειδιά: type, message
+ */
+function getFlash()
+{
+    $flash = $_SESSION['flash'] ?? null;
+    unset($_SESSION['flash']);
+    return $flash;
+}

@@ -122,6 +122,57 @@ function validateLoginForm(form) {
 }
 
 /**
+ * Ελέγχει τα πεδία της φόρμας βιβλίου (βιβλιοθηκονόμος).
+ *
+ * @param {HTMLFormElement} form Η φόρμα βιβλίου
+ * @returns {boolean} true αν τα πεδία είναι σωστά
+ */
+function validateBookForm(form) {
+    const f = form.elements;
+    let valid = true;
+
+    form.querySelectorAll('.form-control, .form-select').forEach(clearError);
+
+    if (isEmpty(f.title.value)) {
+        showError(f.title, 'Γράψε τον τίτλο.');
+        valid = false;
+    }
+    if (isEmpty(f.author.value)) {
+        showError(f.author, 'Γράψε τον συγγραφέα.');
+        valid = false;
+    }
+    if (isEmpty(f.publisher.value)) {
+        showError(f.publisher, 'Γράψε τις εκδόσεις.');
+        valid = false;
+    }
+    // ISBN: χωρίς παύλες και κενά, 10 ή 13 ψηφία (το ISBN-10 μπορεί να τελειώνει σε X)
+    const isbn = f.isbn.value.replace(/[-\s]/g, '');
+    if (!/^(\d{13}|\d{9}[\dXx])$/.test(isbn)) {
+        showError(f.isbn, 'Το ISBN πρέπει να έχει 10 ή 13 ψηφία.');
+        valid = false;
+    }
+    if (f.category_id.value === '') {
+        showError(f.category_id, 'Επίλεξε κατηγορία.');
+        valid = false;
+    }
+    // Τα αντίτυπα υπάρχουν μόνο στην προσθήκη, όχι στην επεξεργασία
+    if (f.copies) {
+        const copies = parseInt(f.copies.value, 10);
+        if (isNaN(copies) || copies < 1 || copies > 20) {
+            showError(f.copies, 'Από 1 έως 20.');
+            valid = false;
+        }
+    }
+    // Εξώφυλλο: έλεγχος μεγέθους πριν σταλεί (έως 2 MB)
+    if (f.cover.files.length > 0 && f.cover.files[0].size > 2 * 1024 * 1024) {
+        showError(f.cover, 'Η εικόνα πρέπει να είναι έως 2 MB.');
+        valid = false;
+    }
+
+    return valid;
+}
+
+/**
  * Συνδέει μια φόρμα με τη συνάρτηση ελέγχου της.
  * Η ίδια συνάρτηση χρησιμοποιείται για όλες τις φόρμες (επαναχρησιμοποίηση κώδικα).
  *
@@ -136,6 +187,11 @@ function attachValidation(formId, validateFunc) {
     form.addEventListener('submit', function (e) {
         if (!validateFunc(form)) {
             e.preventDefault();
+            // Στο κινητό η φόρμα είναι μακριά: πάμε στο πρώτο λάθος πεδίο
+            const firstError = form.querySelector('.is-invalid');
+            if (firstError) {
+                firstError.focus();
+            }
         }
     });
 
@@ -151,4 +207,5 @@ function attachValidation(formId, validateFunc) {
 document.addEventListener('DOMContentLoaded', function () {
     attachValidation('registerForm', validateRegisterForm);
     attachValidation('loginForm', validateLoginForm);
+    attachValidation('bookForm', validateBookForm);
 });

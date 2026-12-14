@@ -14,6 +14,36 @@ class Loan extends Model
     const LOAN_DAYS = 14;
 
     /**
+     * Μετατρέπει τις μέρες που μένουν σε κείμενο, χρώμα και ποσοστό προόδου,
+     * για να εμφανίζεται ένας δανεισμός με τον ίδιο τρόπο σε όλες τις σελίδες.
+     *
+     * @param int $daysLeft Μέρες μέχρι τη λήξη (αρνητικό = καθυστέρηση)
+     * @return array Κλειδιά: text, status ('ok', 'soon', 'late'), percent (0-100)
+     */
+    public static function dueInfo($daysLeft)
+    {
+        $daysLeft = (int) $daysLeft;
+
+        if ($daysLeft < 0) {
+            $late = -$daysLeft;
+            $text = 'Καθυστέρηση ' . $late . ($late === 1 ? ' μέρα' : ' μέρες');
+            $status = 'late';
+        } elseif ($daysLeft === 0) {
+            $text = 'Επιστρέφεται σήμερα';
+            $status = 'soon';
+        } else {
+            $text = 'Σε ' . $daysLeft . ($daysLeft === 1 ? ' μέρα' : ' μέρες');
+            $status = $daysLeft <= 3 ? 'soon' : 'ok';
+        }
+
+        // Πόσο από τον χρόνο του δανεισμού έχει περάσει (για τη μπάρα προόδου)
+        $percent = (int) round((self::LOAN_DAYS - $daysLeft) / self::LOAN_DAYS * 100);
+        $percent = max(0, min(100, $percent));
+
+        return ['text' => $text, 'status' => $status, 'percent' => $percent];
+    }
+
+    /**
      * Καταχωρίζει δανεισμό από μια ενεργή κράτηση (βιβλιοθηκονόμος).
      *
      * Σε ένα transaction: φτιάχνει τον δανεισμό (με λήξη σε LOAN_DAYS μέρες)
@@ -98,7 +128,7 @@ class Loan extends Model
     public function historyForUser($userId)
     {
         return $this->select(
-            "SELECT l.*, b.title, b.author
+            "SELECT l.*, b.title, b.author, (l.return_date > l.due_date) AS was_late
                FROM loans l
                JOIN books b ON b.book_id = l.book_id
               WHERE l.user_id = ? AND l.return_date IS NOT NULL
@@ -123,6 +153,27 @@ class Loan extends Model
                JOIN users u ON u.user_id = l.user_id
               WHERE l.return_date IS NULL
               ORDER BY l.due_date"
+        );
+    }
+
+    /**
+     * Οι πιο πρόσφατες επιστροφές (για τον βιβλιοθηκονόμο).
+     *
+     * @param int $limit Πόσες να επιστρέψει
+     * @return array Με στοιχεία βιβλίου και μέλους
+     */
+    public function recentReturns($limit = 10)
+    {
+        return $this->select(
+            "SELECT l.*, b.title, b.author, u.first_name, u.last_name,
+                    (l.return_date > l.due_date) AS was_late
+               FROM loans l
+               JOIN books b ON b.book_id = l.book_id
+               JOIN users u ON u.user_id = l.user_id
+              WHERE l.return_date IS NOT NULL
+              ORDER BY l.return_date DESC, l.loan_id DESC
+              LIMIT ?",
+            'i', $limit
         );
     }
 

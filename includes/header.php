@@ -72,13 +72,22 @@ function navActive($page, $activePage) {
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
             <ul class="navbar-nav ms-auto align-items-lg-center">
+                <?php if (isLoggedIn()): ?>
+                    <!-- Συνδεδεμένος: το μενού του ρόλου (ίδιο με την κάτω μπάρα του κινητού) -->
+                    <li class="nav-item"><a class="nav-link<?= ($dashPage ?? '') === 'home' ? ' active" aria-current="page' : '' ?>" href="<?= $base ?>dashboard.php">Αρχική</a></li>
+                    <?php foreach (dashboardMenu() as $menuItem): ?>
+                        <li class="nav-item"><a class="nav-link<?= ($dashPage ?? '') === $menuItem['key'] ? ' active" aria-current="page' : '' ?>" href="<?= $base . $menuItem['url'] ?>"><?= $menuItem['short'] ?></a></li>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <!-- Επισκέπτης: τα links της δημόσιας σελίδας -->
                 <li class="nav-item"><a class="nav-link<?= navActive('home', $activePage) ?>" href="<?= $base ?>index.php">Αρχική</a></li>
                 <li class="nav-item"><a class="nav-link<?= navActive('catalog', $activePage) ?>" href="<?= $base ?>index.php#catalog">Κατάλογος</a></li>
                 <li class="nav-item"><a class="nav-link<?= navActive('about', $activePage) ?>" href="<?= $base ?>index.php#about">Η βιβλιοθήκη</a></li>
                 <li class="nav-item"><a class="nav-link<?= navActive('contact', $activePage) ?>" href="<?= $base ?>index.php#visit">Επικοινωνία</a></li>
+                <?php endif; ?>
                 <?php if (isLoggedIn()): ?>
                     <!-- Συνδεδεμένος χρήστης -->
-                    <li class="nav-item ms-lg-3"><a class="nav-link<?= navActive('dashboard', $activePage) ?>" href="<?= $base ?>dashboard.php"><i class="bi bi-person-circle me-1"></i><?= htmlspecialchars($_SESSION['username']) ?></a></li>
+                    <li class="nav-item ms-lg-3"><a class="nav-link" href="<?= $base ?>dashboard.php"><i class="bi bi-person-circle me-1"></i><?= htmlspecialchars($_SESSION['username']) ?></a></li>
                     <li class="nav-item"><a class="btn btn-accent ms-lg-2 mt-2 mt-lg-0" href="<?= $base ?>logout.php">Αποσύνδεση</a></li>
                 <?php else: ?>
                     <!-- Επισκέπτης -->

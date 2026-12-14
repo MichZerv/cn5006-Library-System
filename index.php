@@ -15,7 +15,13 @@ include 'includes/header.php';
             <p class="lead">Δανείσου, κράτησε και παρακολούθησε τα βιβλία σου online.
                 Η εγγραφή είναι δωρεάν για όλους τους κατοίκους.</p>
             <div class="d-flex flex-wrap gap-3">
-                <a href="register.php" class="btn btn-accent btn-lg">Γίνε μέλος</a>
+                <?php if (isLoggedIn()): ?>
+    <!-- Συνδεδεμένος χρήστης: πάει στο dashboard -->
+    <a href="dashboard.php" class="btn btn-accent btn-lg">Πήγαινε στο Dashboard</a>
+<?php else: ?>
+    <!-- Επισκέπτης: εγγραφή -->
+    <a href="register.php" class="btn btn-accent btn-lg">Γίνε μέλος</a>
+<?php endif; ?>
                 <a href="#catalog" class="btn btn-outline-light btn-lg">Δες τον κατάλογο</a>
             </div>
         </div>

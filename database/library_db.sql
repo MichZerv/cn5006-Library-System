@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 13, 2026 at 09:33 PM
+-- Generation Time: Dec 16, 2026 at 01:29 PM
 -- Server version: 10.11.16-MariaDB
 -- PHP Version: 8.3.36
 
@@ -38,6 +38,31 @@ CREATE TABLE `books` (
   `cover_image` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `books`
+--
+
+INSERT INTO `books` (`book_id`, `title`, `author`, `publisher`, `isbn`, `category_id`, `description`, `cover_image`) VALUES
+(1, 'Ζορμπάς', 'Νίκος Καζαντζάκης', 'Εκδόσεις Καζαντζάκη', '978-960-7948-01-2', 1, 'Η ιστορία ενός νεαρού διανοούμενου και του Αλέξη Ζορμπά στην Κρήτη.', NULL),
+(2, 'Ζορμπάς', 'Νίκος Καζαντζάκης', 'Εκδόσεις Καζαντζάκη', '978-960-7948-01-2', 1, 'Η ιστορία ενός νεαρού διανοούμενου και του Αλέξη Ζορμπά στην Κρήτη.', NULL),
+(3, 'Η Φόνισσα', 'Αλέξανδρος Παπαδιαμάντης', 'Ίκαρος', '978-960-7233-15-6', 1, 'Νουβέλα για τη Φραγκογιαννού και τη ζωή στη Σκιάθο.', NULL),
+(4, 'Το Όνομα του Ρόδου', 'Ουμπέρτο Έκο', 'Γνώση', '978-960-235-118-9', 1, 'Μυστήριο σε ένα μεσαιωνικό μοναστήρι.', NULL),
+(5, 'Οι Αόρατες Πόλεις', 'Ίταλο Καλβίνο', 'Καστανιώτης', '978-960-03-1234-5', 1, NULL, NULL),
+(6, '1984', 'Τζορτζ Όργουελ', 'Κέδρος', '978-960-04-2101-9', 1, 'Το κλασικό δυστοπικό μυθιστόρημα.', NULL),
+(7, '1984', 'Τζορτζ Όργουελ', 'Κέδρος', '978-960-04-2101-9', 1, 'Το κλασικό δυστοπικό μυθιστόρημα.', NULL),
+(8, 'Ιστορία του Πελοποννησιακού Πολέμου', 'Θουκυδίδης', 'Κάκτος', '978-960-382-019-4', 2, NULL, NULL),
+(9, 'Βυζάντιο: Ιστορία μιας αυτοκρατορίας', 'Τζούντιθ Χέριν', 'Ψυχογιός', '978-960-453-722-3', 2, NULL, NULL),
+(10, 'Ο Μικρός Πρίγκιπας', 'Αντουάν ντε Σαιντ-Εξιπερί', 'Πατάκης', '978-960-16-0547-7', 3, 'Ένα από τα πιο αγαπημένα βιβλία για μικρούς και μεγάλους.', NULL),
+(11, 'Ο Μικρός Πρίγκιπας', 'Αντουάν ντε Σαιντ-Εξιπερί', 'Πατάκης', '978-960-16-0547-7', 3, 'Ένα από τα πιο αγαπημένα βιβλία για μικρούς και μεγάλους.', NULL),
+(12, 'Το Καπλάνι της Βιτρίνας', 'Άλκη Ζέη', 'Μεταίχμιο', '978-960-501-231-1', 3, NULL, NULL),
+(13, 'Σύντομη Ιστορία του Χρόνου', 'Stephen Hawking', 'Κάτοπτρο', '978-960-7023-52-7', 4, 'Από τη Μεγάλη Έκρηξη στις μαύρες τρύπες.', NULL),
+(14, 'Το Εγωιστικό Γονίδιο', 'Ρίτσαρντ Ντόκινς', 'Κάτοπτρο', '978-960-7023-41-1', 4, NULL, NULL),
+(15, 'Η Μαγειρική της Γιαγιάς', 'Βέφα Αλεξιάδου', 'Βέφα', '978-960-87911-0-3', 5, 'Παραδοσιακές ελληνικές συνταγές.', NULL),
+(16, 'Ποιήματα', 'Κ. Π. Καβάφης', 'Ίκαρος', '978-960-7233-04-0', 6, NULL, NULL),
+(17, 'Άξιον Εστί', 'Οδυσσέας Ελύτης', 'Ίκαρος', '978-960-7233-33-0', 6, NULL, NULL),
+(18, 'Δράκουλας', 'Μπραμ Στόκερ', 'Ψυχογιός', '978-960-453-118-4', 7, NULL, NULL),
+(19, 'Η Ιστορία της Τέχνης', 'Ε. Χ. Γκόμπριχ', 'ΜΙΕΤ', '978-960-250-150-8', 8, 'Η πιο γνωστή εισαγωγή στην ιστορία της τέχνης.', NULL);
+
 -- --------------------------------------------------------
 
 --
@@ -66,6 +91,21 @@ INSERT INTO `categories` (`category_id`, `category_name`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `fines`
+--
+
+CREATE TABLE `fines` (
+  `fine_id` int(11) NOT NULL,
+  `loan_id` int(11) NOT NULL,
+  `days_late` int(11) NOT NULL,
+  `amount` decimal(6,2) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `paid_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `loans`
 --
 
@@ -82,6 +122,22 @@ CREATE TABLE `loans` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `notifications`
+--
+
+CREATE TABLE `notifications` (
+  `notification_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `type` enum('reservation','loan','return','due_soon','overdue','fine') NOT NULL,
+  `message` varchar(255) NOT NULL,
+  `link` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `read_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `reservations`
 --
 
@@ -92,6 +148,16 @@ CREATE TABLE `reservations` (
   `reservation_date` timestamp NOT NULL DEFAULT current_timestamp(),
   `status` enum('active','cancelled','completed') NOT NULL DEFAULT 'active'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `reservations`
+--
+
+INSERT INTO `reservations` (`reservation_id`, `user_id`, `book_id`, `reservation_date`, `status`) VALUES
+(1, 5, 18, '2026-12-14 20:15:53', 'cancelled'),
+(2, 5, 17, '2026-12-14 20:16:00', 'cancelled'),
+(3, 5, 19, '2026-12-14 20:16:03', 'cancelled'),
+(4, 5, 3, '2026-12-14 20:16:06', 'cancelled');
 
 -- --------------------------------------------------------
 
@@ -157,6 +223,13 @@ ALTER TABLE `categories`
   ADD UNIQUE KEY `category_name` (`category_name`);
 
 --
+-- Indexes for table `fines`
+--
+ALTER TABLE `fines`
+  ADD PRIMARY KEY (`fine_id`),
+  ADD UNIQUE KEY `loan_id` (`loan_id`);
+
+--
 -- Indexes for table `loans`
 --
 ALTER TABLE `loans`
@@ -164,6 +237,13 @@ ALTER TABLE `loans`
   ADD KEY `fk_loans_reservations` (`reservation_id`),
   ADD KEY `fk_loans_users` (`user_id`),
   ADD KEY `fk_loans_books` (`book_id`);
+
+--
+-- Indexes for table `notifications`
+--
+ALTER TABLE `notifications`
+  ADD PRIMARY KEY (`notification_id`),
+  ADD KEY `user_id` (`user_id`);
 
 --
 -- Indexes for table `reservations`
@@ -197,7 +277,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `books`
 --
 ALTER TABLE `books`
-  MODIFY `book_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `book_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `categories`
@@ -206,16 +286,28 @@ ALTER TABLE `categories`
   MODIFY `category_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
+-- AUTO_INCREMENT for table `fines`
+--
+ALTER TABLE `fines`
+  MODIFY `fine_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `loans`
 --
 ALTER TABLE `loans`
   MODIFY `loan_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `notifications`
+--
+ALTER TABLE `notifications`
+  MODIFY `notification_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `reservations`
 --
 ALTER TABLE `reservations`
-  MODIFY `reservation_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `reservation_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `roles`
@@ -240,12 +332,24 @@ ALTER TABLE `books`
   ADD CONSTRAINT `fk_books_categories` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON UPDATE CASCADE;
 
 --
+-- Constraints for table `fines`
+--
+ALTER TABLE `fines`
+  ADD CONSTRAINT `fk_fines_loans` FOREIGN KEY (`loan_id`) REFERENCES `loans` (`loan_id`) ON UPDATE CASCADE;
+
+--
 -- Constraints for table `loans`
 --
 ALTER TABLE `loans`
   ADD CONSTRAINT `fk_loans_books` FOREIGN KEY (`book_id`) REFERENCES `books` (`book_id`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_loans_reservations` FOREIGN KEY (`reservation_id`) REFERENCES `reservations` (`reservation_id`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_loans_users` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON UPDATE CASCADE;
+
+--
+-- Constraints for table `notifications`
+--
+ALTER TABLE `notifications`
+  ADD CONSTRAINT `fk_notifications_users` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `reservations`
